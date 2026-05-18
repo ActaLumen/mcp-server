@@ -1,0 +1,37 @@
+{
+  "name": "@actalumen/mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for ActaLumen — verify documents for compliance from Claude Desktop, Cursor, and Claude Code.",
+  "type": "module",
+  "bin": {
+    "actalumen-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "health": "node dist/index.js --health",
+    "test": "vitest run",
+    "pack:mcpb": "bash scripts/pack-mcpb.sh"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

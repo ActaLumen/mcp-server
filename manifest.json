@@ -1,0 +1,59 @@
+{
+  "manifest_version": "0.3",
+  "name": "actalumen",
+  "display_name": "ActaLumen",
+  "version": "0.1.0",
+  "description": "Verify documents for compliance (SOC2, GDPR, custom) with server-side PII redaction. Powered by ActaLumen.",
+  "long_description": "ActaLumen exposes verification, chat, and document tooling to any MCP-compatible AI agent. Upload a PDF, run it against a compliance template, and chat with the document grounded in citations. PII redaction is enforced server-side — agents never see un-redacted content, even when explicitly prompted.",
+  "author": {
+    "name": "ActaLumen",
+    "url": "https://actalumen.com"
+  },
+  "homepage": "https://actalumen.com",
+  "documentation": "https://actalumen.com/docs/api.html",
+  "license": "MIT",
+  "keywords": ["compliance", "verification", "documents", "soc2", "gdpr", "pii", "redaction"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "ACTALUMEN_API_KEY": "${user_config.api_key}",
+        "ACTALUMEN_BASE_URL": "${user_config.base_url}",
+        "ACTALUMEN_UPLOAD_DIR": "${user_config.upload_dir}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "ActaLumen API Key",
+      "description": "Org-scoped API key. Create one at https://app.actalumen.com/settings/api-keys with read, write, and verify scopes.",
+      "sensitive": true,
+      "required": true
+    },
+    "base_url": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Override for self-hosted or staging instances. Leave default unless you know you need a different host.",
+      "default": "https://api.actalumen.com",
+      "required": false
+    },
+    "upload_dir": {
+      "type": "directory",
+      "title": "Upload Allowlist Directory",
+      "description": "Directory the agent is allowed to upload PDFs from. Files outside this directory are rejected.",
+      "default": "${HOME}/actalumen-inbox",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.17.0"
+    }
+  }
+}

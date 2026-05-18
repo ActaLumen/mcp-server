@@ -1,0 +1,35 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - actalumenApiKey
+    properties:
+      actalumenApiKey:
+        type: string
+        title: ActaLumen API Key
+        description: >-
+          Org-scoped API key. Create one at
+          https://app.actalumen.com/settings/api-keys with read, write, and
+          verify scopes.
+      actalumenBaseUrl:
+        type: string
+        title: ActaLumen Base URL
+        description: Override for self-hosted or staging instances.
+        default: https://api.actalumen.com
+      actalumenUploadDir:
+        type: string
+        title: Upload Allowlist Directory
+        description: >-
+          Path the agent is allowed to upload PDFs from. Files outside this
+          directory will be rejected. Defaults to ~/actalumen-inbox.
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@actalumen/mcp-server'],
+      env: {
+        ACTALUMEN_API_KEY: config.actalumenApiKey,
+        ...(config.actalumenBaseUrl ? { ACTALUMEN_BASE_URL: config.actalumenBaseUrl } : {}),
+        ...(config.actalumenUploadDir ? { ACTALUMEN_UPLOAD_DIR: config.actalumenUploadDir } : {})
+      }
+    })
